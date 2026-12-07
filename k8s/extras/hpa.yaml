@@ -1,0 +1,22 @@
+# Optional: scale between 2 and 5 pods based on CPU.
+# Needs metrics-server (included in most cloud clusters, not in kind by default).
+# Apply with: kubectl apply -f k8s/extras/hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: url-shortener
+  namespace: url-shortener
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: url-shortener
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

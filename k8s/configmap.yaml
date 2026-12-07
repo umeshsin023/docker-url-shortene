@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: url-shortener-config
+data:
+  # "redis" is the name of the Redis Service below; Kubernetes DNS resolves it
+  REDIS_URL: redis://redis:6379/0
